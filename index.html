@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>業務効率化ツールポータル</title>
+
+<style>
+body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; background: #f4f6f9; }
+.header { background: #1f2d3d; color: #fff; padding: 15px 30px; font-size: 20px; font-weight: bold; }
+.container { display: flex; }
+
+.sidebar {
+    width: 250px;
+    background: #273444;
+    color: #fff;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+}
+
+.sidebar > a {
+    display: block;
+    padding: 12px 20px;
+    color: #e0e6ed;
+    text-decoration: none;
+}
+.sidebar > a:hover { background: #1f2d3d; }
+
+.section-title {
+    padding: 12px 20px 5px;
+    font-size: 13px;
+    font-weight: bold;
+    background: #1f2d3d;
+    margin-top: 10px;
+}
+
+.sub-link {
+    display: block;
+    padding: 8px 40px;
+    font-size: 13px;
+    color: #9fb3c8;
+    text-decoration: none;
+}
+.sub-link:hover { background: #1f2d3d; color: #fff; }
+
+.purple-title { border-left: 4px solid #6a0dad; }
+.blue-title { border-left: 4px solid #007bff; }
+
+.main { flex: 1; padding: 30px; min-width: 0; }
+
+.card {
+    background: #fff;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+h2 {
+    margin-top: 0;
+    border-left: 5px solid #4CAF50;
+    padding-left: 10px;
+    font-size: 20px;
+}
+
+.group { margin-bottom: 40px; }
+
+.group-title {
+    font-weight: bold;
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.group-inner {
+    margin-left: 25px;
+    padding-left: 15px;
+    border-left: 3px solid #ccc;
+}
+
+.group-inner.purple { border-left: 3px solid #6a0dad; }
+.group-inner.blue { border-left: 3px solid #007bff; }
+
+.group-inner .card {
+    background: #fafafa;
+    padding: 15px;
+}
+
+.group-inner h2 {
+    font-size: 16px;
+    border-left: 4px solid #999;
+}
+
+/* ★ここだけ変更（UI改善） */
+.code-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.code-box {
+    flex: 1;
+    background: #1e1e1e;
+    color: #0f0;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-family: monospace;
+    height: 2.8em;
+    line-height: 1.6em;
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+.code-view {
+    margin: 0;
+    white-space: nowrap;
+}
+
+.copy-btn {
+    flex-shrink: 0;
+    background: #4CAF50;
+    border: none;
+    color: white;
+    padding: 6px 12px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.code-data { display: none; }
+
+.alert { background: #fff3cd; padding: 10px; border-left: 5px solid #ffc107; }
+.alert-danger { background: #f8d7da; border-left: 5px solid #dc3545; }
+
+html { scroll-behavior: smooth; }
+</style>
+</head>
+
+<body>
+
+<div class="header">SFA / MiiTel 業務効率化ツール</div>
+
+<div class="container">
+
+<div class="sidebar">
+<a href="#overview">概要</a>
+<a href="#flow">手順</a>
+<a href="#notice">注意事項</a>
+
+<div class="section-title purple-title">■ 新着メンバー用（紫）</div>
+<a href="#code-new" class="sub-link">新着用コード</a>
+<a href="#code-today" class="sub-link">当日用コード</a>
+<a href="#code-miitel" class="sub-link">MiiTel用コード</a>
+
+<div class="section-title blue-title">■ 青新着メンバー用（青）</div>
+<a href="#code-b-new" class="sub-link">新着（3秒）</a>
+<a href="#code-b-today" class="sub-link">当日（3秒）</a>
+<a href="#code-b-miitel" class="sub-link">MiiTel</a>
+
+<div class="section-title">■ その他</div>
+<a href="#code-ps" class="sub-link">通知ツール</a>
+</div>
+
+<div class="main">
+
+<div class="card" id="overview">
+<h2>概要</h2>
+<p>SFAおよびMiiTelの業務を効率化するための最新ツールです。</p>
+<p><strong>有効期限：</strong>2026年4月30日 23:59</p>
+</div>
+
+<div class="card" id="flow">
+<h2>手順</h2>
+<ol>
+<li>Fn + F12</li>
+<li>Consoleを開く</li>
+<li>allow pasting入力</li>
+<li>コード貼り付け</li>
+<li>PowerShell実行</li>
+</ol>
+</div>
+
+<div class="card" id="notice">
+<h2>注意事項</h2>
+<div class="alert alert-danger">共有禁止</div>
+<ul>
+<li>担当コードのみ使用</li>
+<li>改ざん禁止</li>
+<li>離席時停止</li>
+</ul>
+<div class="alert">MiiTelコードは特に注意</div>
+</div>
+
+<!-- 紫 -->
+<div class="group">
+<div class="group-title">■ 新着メンバー用（紫）</div>
+<div class="group-inner purple">
+
+<div class="card" id="code-new">
+<h2>新着用コード</h2>
+<div class="code-wrapper">
+<div class="code-box"><pre class="code-view"></pre></div>
+<button class="copy-btn" onclick="copyCode(this)">コピー</button>
+<textarea class="code-data">javascript:(function(){var L=1777647599000,W=0,CD=2,R=20,T="ステータスを「対応中」",H="【HIT】対応中",S="対応";if(Date.now()>L){alert("期限切れ");return}var r=!1,c=!1,w=null,tl=null,ot=document.title,ui=document.getElementById("_ui_p");if(ui)ui.remove();var d=document.createElement("div");d.id="_ui_p";d.style.cssText="position:fixed;top:0;left:0;z-index:999999;background:#6a0dad;color:#fff;padding:4px;border-bottom:2px solid #fff;font-size:11px;display:flex;gap:8px";d.innerHTML="<span id='st' style='font-weight:bold'>■ 新着(Ace)</span><button id='lm' style='cursor:pointer;background:#4b0082;color:#fff;border:1px solid #fff'>範囲:"+R+"</button><button id='bn' style='cursor:pointer;background:#000;color:#fff;border:1px solid #ccc'>開始</button>";document.body.appendChild(d);var es=d.querySelector("#st"),el=d.querySelector("#lm"),eb=d.querySelector("#bn");function U(){if(c){es.innerText="📞 架電中(2分)";es.style.color="#0f0";eb.innerText="休憩中";eb.style.background="#555"}else{es.innerText=r?"🚀 監視中":"■ 停止";es.style.color=r?"#fff":"#ccc";eb.innerText=r?"停止":"開始";eb.style.background=r?"#c00":"#000"}el.innerText="範囲:"+R}function IW(){if(w)w.terminate();var b=new Blob(["setInterval(()=>postMessage('t'),10)"]);w=new Worker(URL.createObjectURL(b));w.onmessage=function(){if(r&&!c)CL()}}function LT(x){if(document.title.indexOf("【HIT】")===-1)ot=document.title;if(tl)clearInterval(tl);document.title=x;tl=setInterval(function(){document.title=x},100)}function UT(){if(tl)clearInterval(tl);tl=null;if(ot)document.title=ot}function VF(){var k=0,vt=setInterval(function(){k++;var tx=document.body.innerText||"";if(tx.indexOf(T)!==-1){clearInterval(vt);console.log("Win");c=!0;r=!1;U();setTimeout(function(){c=!1;U();console.log("CD End");try{new Audio("data:audio/wav;base64,UklGRl9vT19XQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YU").play()}catch(e){}},CD*6e4)}else if(k>40){clearInterval(vt);console.log("Fail");UT();c=!1;r=!0;U()}},100)}function HT(e){r=!1;U();console.log("HIT");LT(H);setTimeout(function(){if(document.body.contains(e))e.click();VF()},W)}function GE(n,z){if(!z)z=[];if(!n)return z;var q=n.querySelectorAll("*");for(var i=0;i<q.length;i++){if(q[i].offsetWidth>0)z.push(q[i]);if(q[i].shadowRoot)GE(q[i].shadowRoot,z)}return z}function CL(){if(!r)return;var al=GE(document),bt=[];for(var i=0;i<al.length;i++){var e=al[i];if((e.tagName=="BUTTON"||e.tagName=="A")&&(e.innerText||"").trim()===S)bt.push(e)}bt.sort(function(a,b){return a.getBoundingClientRect().top-b.getBoundingClientRect().top});var sl=bt.slice(0,R);for(var j=sl.length-1;j>=0;j--){var b=sl[j],rc=b.getBoundingClientRect(),y=rc.top+rc.height/2,h=al.some(function(x){if(x===b)return!1;var t=(x.innerText||"").trim();if(t!=="NEW")return!1;var xr=x.getBoundingClientRect();return Math.abs((xr.top+xr.height/2)-y)<8});if(h){HT(b);return}}var u=al.find(function(e){var t=(e.innerText||"").trim(),ti=(e.getAttribute("title")||"").trim();return e.tagName==="BUTTON"&&(t==="更新"||ti==="更新")});if(u)u.click()}el.onclick=function(){R=R===10?20:10;U()};eb.onclick=function(){if(r){r=!1;U();if(w)w.terminate();if(obs)obs.disconnect();UT()}else{UT();r=!0;U();IW();if(obs)obs.disconnect();obs=new MutationObserver(function(){if(r&&!c)CL()});obs.observe(document.body,{childList:!0,subtree:!0,characterData:!0})}};var obs=null})();</textarea>
+</div>
+</div>
+
+<div class="card" id="code-today">
+<h2>当日用コード</h2>
+<div class="code-wrapper">
+<div class="code-box"><pre class="code-view"></pre></div>
+<button class="copy-btn" onclick="copyCode(this)">コピー</button>
+<textarea class="code-data">javascript:(function(){var L=1777647599000,W=0,CD=2,RM=200,MD=0,T="ステータスを「対応中」",K1="【HIT】2nd",K2="【HIT】追",S="対応";if(Date.now()>L){alert("期限切れ");return}var r=!1,c=!1,w=null,tl=null,ot=document.title,ui=document.getElementById("_ui_dp");if(ui)ui.remove();var d=document.createElement("div");d.id="_ui_dp";d.style.cssText="position:fixed;top:0;left:0;z-index:999999;background:#6a0dad;color:#fff;padding:4px;border-top:2px solid #fff;font-size:11px;display:flex;gap:8px";d.innerHTML="<span id='dst' style='font-weight:bold'>■ 当日(Ace)</span><button id='dm' style='cursor:pointer;background:#4b0082;color:#fff;border:1px solid #fff'>全</button><button id='dl' style='cursor:pointer;background:#4b0082;color:#fff;border:1px solid #fff'>範囲:"+RM+"</button><button id='db' style='cursor:pointer;background:#000;color:#fff;border:1px solid #ccc'>開始</button>";document.body.appendChild(d);var es=d.querySelector("#dst"),em=d.querySelector("#dm"),el=d.querySelector("#dl"),eb=d.querySelector("#db");function U(){if(c){es.innerText="📞 架電中(2分)";es.style.color="#0f0";eb.innerText="休憩中";eb.style.background="#555"}else{es.innerText=r?"🚀 監視中":"■ 停止";es.style.color=r?"#fff":"#ccc";eb.innerText=r?"停止":"開始";eb.style.background=r?"#c00":"#000"}el.innerText="範囲:"+RM;em.innerText=["全","2nd","追"][MD];em.style.background=["#4b0082","#004400","#442200"][MD]}function IW(){if(w)w.terminate();var b=new Blob(["setInterval(()=>postMessage('t'),50)"]);w=new Worker(URL.createObjectURL(b));w.onmessage=function(){if(r&&!c)CL()}}function LT(x){if(document.title.indexOf("【HIT】")===-1)ot=document.title;if(tl)clearInterval(tl);document.title=x;tl=setInterval(function(){document.title=x},100)}function UT(){if(tl)clearInterval(tl);tl=null;if(ot)document.title=ot}function VF(){var k=0,vt=setInterval(function(){k++;var tx=document.body.innerText||"";if(tx.indexOf(T)!==-1){clearInterval(vt);console.log("Win");c=!0;r=!1;U();setTimeout(function(){c=!1;UT();U();try{new Audio("data:audio/wav;base64,UklGRl9vT19XQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YU").play()}catch(e){}},CD*6e4)}else if(k>40){clearInterval(vt);UT();c=!1;r=!0;U()}},100)}function HT(e,t){r=!1;U();console.log("HIT");LT(t);setTimeout(function(){if(document.body.contains(e))e.click();VF()},W)}function GE(n,z){if(!z)z=[];if(!n)return z;var q=n.querySelectorAll("*");for(var i=0;i<q.length;i++){if(q[i].offsetWidth>0)z.push(q[i]);if(q[i].shadowRoot)GE(q[i].shadowRoot,z)}return z}function CL(){if(!r)return;try{var al=GE(document),bt=al.filter(function(e){return(e.tagName=="BUTTON"||e.tagName=="A")&&(e.innerText||"").trim()===S});bt.sort(function(a,b){return a.getBoundingClientRect().top-b.getBoundingClientRect().top});bt=bt.slice(0,RM);var old=null;for(var j=bt.length-1;j>=0;j--){var b=bt[j],rc=b.getBoundingClientRect(),y=rc.top+rc.height/2,rw=al.filter(function(e){return Math.abs(e.getBoundingClientRect().top+e.getBoundingClientRect().height/2-y)<12});if(!rw.find(function(e){return(e.innerText||"").trim()==="未コネ"}))continue;var ce=rw.find(function(e){return e.classList.contains("d0__c")}),de=rw.find(function(e){return e.classList.contains("latest_contact_date__c")}),cnt=ce?+(ce.innerText.replace(/\D/g,"")):999;if(MD!==2&&cnt===1){HT(b,K1);return}if(MD!==1){var dt=de?de.innerText.trim():"",m=dt.match(/(\d{4}).(\d+).(\d+)\s+(\d+):(\d+)/),doj=m?new Date(m[1],m[2]-1,m[3],m[4],m[5]):null;if(doj&&(Date.now()-doj)>=36e5){if(!old||doj<old.d)old={b:b,d:doj}}}}if(old&&MD!==1){HT(old.b,K2);return}var u=al.find(function(e){var t=(e.innerText||"").trim(),ti=(e.getAttribute("title")||"").trim();return e.tagName==="BUTTON"&&(t==="更新"||ti==="更新"||t==="Refresh")});if(u)u.click()}catch(e){}}el.onclick=function(){RM=RM===10?20:RM===20?200:10;U()};em.onclick=function(){MD=(MD+1)%3;U()};eb.onclick=function(){if(r){r=!1;U();if(w)w.terminate();UT()}else{UT();r=!0;U();IW()}}})();</textarea>
+</div>
+</div>
+
+<div class="card" id="code-miitel">
+<h2>MiiTel用コード</h2>
+<div class="code-wrapper">
+<div class="code-box"><pre class="code-view"></pre></div>
+<button class="copy-btn" onclick="copyCode(this)">コピー</button>
+<textarea class="code-data">javascript:(function(){var L=1777647599000,W=0,TG="電話に出る";if(Date.now()>L){alert("期限切れ");return}var r=!1,obs=null,w=null;var ui=document.getElementById("_mu_p");if(ui)ui.remove();var d=document.createElement("div");d.id="_mu_p";d.style.cssText="position:fixed;bottom:0;left:0;z-index:999999;background:#6a0dad;color:#fff;padding:4px;border-top:2px solid #fff;font-size:11px";d.innerHTML="<span id='st'>■ MiiTel(Ace)</span> <button id='bn'>開始</button>";document.body.appendChild(d);var es=d.querySelector("#st"),eb=d.querySelector("#bn");function U(){es.innerText=r?"● 監視中":"■ 停止";eb.innerText=r?"停止":"開始"}function CK(){if(!r)return;var xp="//*[contains(text(), '"+TG+"')]",rs=document.evaluate(xp,docffffffffffffffffffffffffffffffffffffument,null,7,null);for(var i=0;i<rs.snapshotLength;i++){var el=rs.snapshotItem(i);if(el.offsetParent){setTimeout(function(){el.click();if(el.parentElement&&el.parentElement.tagName==="BUTTON")el.parentElement.click()},W)}}}function ST(){r=!0;U();obs=new MutationObserver(CK);obs.observe(document.body,{childList:!0,subtree:!0});var b=new Blob(["setInterval(()=>postMessage('t'),100)"]);w=new Worker(URL.createObjectURL(b));w.onmessage=CK}function SP(){r=!1;U();if(obs)obs.disconnect();if(w)w.terminate()}eb.onclick=function(){if(r)SP();else ST()}})();</textarea>
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- 青 -->
+<div class="group">
+<div class="group-title">■ 青新着メンバー用（青）</div>
+<div class="group-inner blue">
+
+<div class="card" id="code-b-new">
+<h2>新着用コード（3秒待機）</h2>
+<div class="code-wrapper">
+<div class="code-box"><pre class="code-view"></pre></div>
+<button class="copy-btn" onclick="copyCode(this)">コピー</button>
+<textarea class="code-data">javascript:(function(){var L=1777647599000,W=3000,CD=2,R=20,T="ステータスを「対応中」",H="【HIT】対応中",S="対応";if(Date.now()>L){alert("期限切れ");return}var r=!1,c=!1,w=null,tl=null,ot=document.title,ui=document.getElementById("_ui_b");if(ui)ui.remove();var d=document.createElement("div");d.id="_ui_b";d.style.cssText="position:fixed;top:0;left:0;z-index:999999;background:#004488;color:#fff;padding:4px;border-bottom:2px solid #0ff;font-size:11px;display:flex;gap:8px";d.innerHTML="<span id='st' style='font-weight:bold;color:#0ff'>■ 青新着</span><button id='lm' style='cursor:pointer;background:#003366;color:#fff;border:1px solid #0ff'>範囲:"+R+"</button><button id='bn' style='cursor:pointer;background:#000;color:#fff;border:1px solid #ccc'>開始</button>";document.body.appendChild(d);var es=d.querySelector("#st"),el=d.querySelector("#lm"),eb=d.querySelector("#bn");function U(){if(c){es.innerText="📞 架電中(2分)";es.style.color="#0f0";eb.innerText="休憩中";eb.style.background="#555"}else{es.innerText=r?"🐢 監視中":"■ 停止";es.style.color=r?"#0ff":"#ccc";eb.innerText=r?"停止":"開始";eb.style.background=r?"#c00":"#000"}el.innerText="範囲:"+R}function IW(){if(w)w.terminate();var b=new Blob(["setInterval(()=>postMessage('t'),10)"]);w=new Worker(URL.createObjectURL(b));w.onmessage=function(){if(r&&!c)CL()}}function LT(x){if(document.title.indexOf("【HIT】")===-1)ot=document.title;if(tl)clearInterval(tl);document.title=x;tl=setInterval(function(){document.title=x},100)}function UT(){if(tl)clearInterval(tl);tl=null;if(ot)document.title=ot}function VF(){var k=0,vt=setInterval(function(){k++;var tx=document.body.innerText||"";if(tx.indexOf(T)!==-1){clearInterval(vt);console.log("Win");c=!0;r=!1;U();setTimeout(function(){c=!1;UT();U();try{new Audio("data:audio/wav;base64,UklGRl9vT19XQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YU").play()}catch(e){}},CD*6e4)}else if(k>40){clearInterval(vt);UT();c=!1;r=!0;U()}},100)}function HT(e){r=!1;U();console.log("HIT");LT(H);setTimeout(function(){if(document.body.contains(e))e.click();VF()},W)}function GE(n,z){if(!z)z=[];if(!n)return z;var q=n.querySelectorAll("*");for(var i=0;i<q.length;i++){if(q[i].offsetWidth>0)z.push(q[i]);if(q[i].shadowRoot)GE(q[i].shadowRoot,z)}return z}function CL(){if(!r)return;var al=GE(document),bt=[];for(var i=0;i<al.length;i++){var e=al[i];if((e.tagName=="BUTTON"||e.tagName=="A")&&(e.innerText||"").trim()===S)bt.push(e)}bt.sort(function(a,b){return a.getBoundingClientRect().top-b.getBoundingClientRect().top});var sl=bt.slice(0,R);for(var j=sl.length-1;j>=0;j--){var b=sl[j],rc=b.getBoundingClientRect(),y=rc.top+rc.height/2,h=al.some(function(x){if(x===b)return!1;var t=(x.innerText||"").trim();if(t!=="NEW")return!1;var xr=x.getBoundingClientRect();return Math.abs((xr.top+xr.height/2)-y)<8});if(h){HT(b);return}}var u=al.find(function(e){var t=(e.innerText||"").trim(),ti=(e.getAttribute("title")||"").trim();return e.tagName==="BUTTON"&&(t==="更新"||ti==="更新")});if(u)u.click()}el.onclick=function(){R=R===10?20:10;U()};eb.onclick=function(){if(r){r=!1;U();if(w)w.terminate();if(obs)obs.disconnect();UT()}else{UT();r=!0;U();IW();if(obs)obs.disconnect();obs=new MutationObserver(function(){if(r&&!c)CL()});obs.observe(document.body,{childList:!0,subtree:!0,characterData:!0})}};var obs=null})();</textarea>
+</div>
+</div>
+
+<div class="card" id="code-b-today">
+<h2>当日用コード（3秒待機）</h2>
+<div class="code-wrapper">
+<div class="code-box"><pre class="code-view"></pre></div>
+<button class="copy-btn" onclick="copyCode(this)">コピー</button>
+<textarea class="code-data">javascript:(function(){var L=1777647599000,W=3000,CD=2,RM=200,MD=0,T="ステータスを「対応中」",K1="【HIT】2nd",K2="【HIT】追",S="対応";if(Date.now()>L){alert("期限切れ");return}var r=!1,c=!1,w=null,tl=null,ot=document.title,ui=document.getElementById("_ui_db");if(ui)ui.remove();var d=document.createElement("div");d.id="_ui_db";d.style.cssText="position:fixed;top:0;left:0;z-index:999999;background:#002244;color:#fff;padding:4px;border-top:2px solid #0ff;font-size:11px;display:flex;gap:8px";d.innerHTML="<span id='dst' style='font-weight:bold;color:#0ff'>■ 当日(青)</span><button id='dm' style='cursor:pointer;background:#003366;color:#fff;border:1px solid #0ff'>全</button><button id='dl' style='cursor:pointer;background:#002255;color:#fff;border:1px solid #0ff'>範囲:"+RM+"</button><button id='db' style='cursor:pointer;background:#000;color:#fff;border:1px solid #ccc'>開始</button>";document.body.appendChild(d);var es=d.querySelector("#dst"),em=d.querySelector("#dm"),el=d.querySelector("#dl"),eb=d.querySelector("#db");function U(){if(c){es.innerText="📞 架電中(2分)";es.style.color="#0f0";eb.innerText="休憩中";eb.style.background="#555"}else{es.innerText=r?"🐢 監視中":"■ 停止";es.style.color=r?"#0ff":"#ccc";eb.innerText=r?"停止":"開始";eb.style.background=r?"#c00":"#000"}el.innerText="範囲:"+RM;em.innerText=["全","2nd","追"][MD];em.style.background=["#003366","#004400","#442200"][MD]}function IW(){if(w)w.terminate();var b=new Blob(["setInterval(()=>postMessage('t'),50)"]);w=new Worker(URL.createObjectURL(b));w.onmessage=function(){if(r&&!c)CL()}}function LT(x){if(document.title.indexOf("【HIT】")===-1)ot=document.title;if(tl)clearInterval(tl);document.title=x;tl=setInterval(function(){document.title=x},100)}function UT(){if(tl)clearInterval(tl);tl=null;if(ot)document.title=ot}function VF(){var k=0,vt=setInterval(function(){k++;var tx=document.body.innerText||"";if(tx.indexOf(T)!==-1){clearInterval(vt);console.log("Win");c=!0;r=!1;U();setTimeout(function(){c=!1;UT();U();try{new Audio("data:audio/wav;base64,UklGRl9vT19XQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YU").play()}catch(e){}},CD*6e4)}else if(k>40){clearInterval(vt);UT();c=!1;r=!0;U()}},100)}function HT(e,t){r=!1;U();console.log("HIT");LT(t);setTimeout(function(){if(document.body.contains(e))e.click();VF()},W)}function GE(n,z){if(!z)z=[];if(!n)return z;var q=n.querySelectorAll("*");for(var i=0;i<q.length;i++){if(q[i].offsetWidth>0)z.push(q[i]);if(q[i].shadowRoot)GE(q[i].shadowRoot,z)}return z}function CL(){if(!r)return;try{var al=GE(document),bt=al.filter(function(e){return(e.tagName=="BUTTON"||e.tagName=="A")&&(e.innerText||"").trim()===S});bt.sort(function(a,b){return a.getBoundingClientRect().top-b.getBoundingClientRect().top});bt=bt.slice(0,RM);var old=null;for(var j=bt.length-1;j>=0;j--){var b=bt[j],rc=b.getBoundingClientRect(),y=rc.top+rc.height/2,rw=al.filter(function(e){return Math.abs(e.getBoundingClientRect().top+e.getBoundingClientRect().height/2-y)<12});if(!rw.find(function(e){return(e.innerText||"").trim()==="未コネ"}))continue;var ce=rw.find(function(e){return e.classList.contains("d0__c")}),de=rw.find(function(e){return e.classList.contains("latest_contact_date__c")}),cnt=ce?+(ce.innerText.replace(/\D/g,"")):999;if(MD!==2&&cnt===1){HT(b,K1);return}if(MD!==1){var dt=de?de.innerText.trim():"",m=dt.match(/(\d{4}).(\d+).(\d+)\s+(\d+):(\d+)/),doj=m?new Date(m[1],m[2]-1,m[3],m[4],m[5]):null;if(doj&&(Date.now()-doj)>=36e5){if(!old||doj<old.d)old={b:b,d:doj}}}}if(old&&MD!==1){HT(old.b,K2);return}var u=al.find(function(e){var t=(e.innerText||"").trim(),ti=(e.getAttribute("title")||"").trim();return e.tagName==="BUTTON"&&(t==="更新"||ti==="更新"||t==="Refresh")});if(u)u.click()}catch(e){}}el.onclick=function(){RM=RM===10?20:RM===20?200:10;U()};em.onclick=function(){MD=(MD+1)%3;U()};eb.onclick=function(){if(r){r=!1;U();if(w)w.terminate();UT()}else{UT();r=!0;U();IW()}}})();</textarea>
+</div>
+</div>
+
+<div class="card" id="code-b-miitel">
+<h2>MiiTel用コード（新着メンバーと同じ）</h2>
+<div class="code-wrapper">
+<div class="code-box"><pre class="code-view"></pre></div>
+<button class="copy-btn" onclick="copyCode(this)">コピー</button>
+<textarea class="code-data">javascript:(function(){var L=1777647599000,W=0,TG="電話に出る";if(Date.now()>L){alert("期限切れ");return}var r=!1,obs=null,w=null;var ui=document.getElementById("_mu_p");if(ui)ui.remove();var d=document.createElement("div");d.id="_mu_p";d.style.cssText="position:fixed;bottom:0;left:0;z-index:999999;background:#6a0dad;color:#fff;padding:4px;border-top:2px solid #fff;font-size:11px";d.innerHTML="<span id='st'>■ MiiTel(Ace)</span> <button id='bn'>開始</button>";document.body.appendChild(d);var es=d.querySelector("#st"),eb=d.querySelector("#bn");function U(){es.innerText=r?"● 監視中":"■ 停止";eb.innerText=r?"停止":"開始"}function CK(){if(!r)return;var xp="//*[contains(text(), '"+TG+"')]",rs=document.evaluate(xp,document,null,7,null);for(var i=0;i<rs.snapshotLength;i++){var el=rs.snapshotItem(i);if(el.offsetParent){setTimeout(function(){el.click();if(el.parentElement&&el.parentElement.tagName==="BUTTON")el.parentElement.click()},W)}}}function ST(){r=!0;U();obs=new MutationObserver(CK);obs.observe(document.body,{childList:!0,subtree:!0});var b=new Blob(["setInterval(()=>postMessage('t'),100)"]);w=new Worker(URL.createObjectURL(b));w.onmessage=CK}function SP(){r=!1;U();if(obs)obs.disconnect();if(w)w.terminate()}eb.onclick=function(){if(r)SP();else ST()}})();</textarea>
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- その他 -->
+<div class="card" id="code-ps">
+<h2>通知ツール（PowerShell）</h2>
+<div class="code-wrapper">
+<div class="code-box"><pre class="code-view"></pre></div>
+<button class="copy-btn" onclick="copyCode(this)">コピー</button>
+<textarea class="code-data">Add-Type -AssemblyName System.Windows.Forms
+Add-Type -AssemblyName System.Drawing
+$win32 = @"
+using System; using System.Runtime.InteropServices; using System.Text; using System.Collections.Generic;
+public class Win32 {
+ [DllImport("user32.dll")] public static extern bool EnumWindows(EnumWindowsProc enumProc, IntPtr lParam);
+ [DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern int GetWindowText(IntPtr hWnd, StringBuilder lpString, int nMaxCount);
+ [DllImport("user32.dll")] public static extern bool IsWindowVisible(IntPtr hWnd);
+ public delegate bool EnumWindowsProc(IntPtr hWnd, IntPtr lParam);
+ public static List<string> GetWindowTitles() {
+  List<string> titles = new List<string>();
+  EnumWindows(delegate(IntPtr hWnd, IntPtr lParam) {
+   if (IsWindowVisible(hWnd)) {
+    StringBuilder sb = new StringBuilder(256); GetWindowText(hWnd, sb, sb.Capacity);
+    if (sb.Length > 0) titles.Add(sb.ToString());
+   } return true;
+  }, IntPtr.Zero); return titles;
+ }
+}
+"@
+Add-Type -TypeDefinition $win32
+$form = New-Object System.Windows.Forms.Form
+$form.Text = "SFA Monitor"
+$form.Size = New-Object System.Drawing.Size(220, 80)
+$form.StartPosition = "Manual"
+$form.Location = New-Object System.Drawing.Point(10, 10)
+$form.TopMost = $true
+$form.Opacity = 0.9
+$form.FormBorderStyle = "Sizable"
+$form.MaximizeBox = $false
+$form.MinimizeBox = $false
+$form.BackColor = [System.Drawing.Color]::FromArgb(30, 30, 30)
+$label = New-Object System.Windows.Forms.Label
+$label.Text = "監視中..."
+$label.Font = New-Object System.Drawing.Font("Meiryo UI", 11, [System.Drawing.FontStyle]::Bold)
+$label.ForeColor = [System.Drawing.Color]::Gray
+$label.AutoSize = $false
+$label.TextAlign = "MiddleCenter"
+$label.Dock = "Fill"
+$form.Controls.Add($label)
+$timer = New-Object System.Windows.Forms.Timer
+$timer.Interval = 100
+$timer.Add_Tick({
+ try {
+  $titles = [Win32]::GetWindowTitles()
+  $hits = @()
+  foreach ($t in $titles) {
+   if ($t -like "*【HIT】対応中*") { $hits += "新着獲得" }
+   if ($t -like "*【HIT】2nd*") { $hits += "2nd獲得" }
+   if ($t -like "*【HIT】追*") { $hits += "追いかけ" }
+  }
+  $uniqueHits = $hits | Select-Object -Unique
+  if ($uniqueHits) {
+   $msg = $uniqueHits -join " & "
+   if ($label.Text -ne $msg) {
+    $label.Text = $msg
+    $label.ForeColor = [System.Drawing.Color]::White
+    if ($uniqueHits -contains "新着獲得") { $form.BackColor = [System.Drawing.Color]::Purple }
+    elseif ($uniqueHits -contains "2nd獲得") { $form.BackColor = [System.Drawing.Color]::DarkRed }
+    else { $form.BackColor = [System.Drawing.Color]::DarkOrange }
+    [Console]::Beep(2000, 50)
+   }
+  } else {
+   if ($label.Text -ne "監視中...") {
+    $label.Text = "監視中..."
+    $label.ForeColor = [System.Drawing.Color]::Gray
+    $form.BackColor = [System.Drawing.Color]::FromArgb(30, 30, 30)
+   }
+  }
+ } catch {}
+})
+$timer.Start()
+$form.ShowDialog() | Out-Null
+$timer.Stop()</textarea>
+</div>
+</div>
+
+</div>
+</div>
+
+<script>
+document.querySelectorAll(".code-wrapper").forEach(box => {
+    const code = box.querySelector(".code-data").value;
+    box.querySelector(".code-view").textContent = code;
+});
+
+function copyCode(button) {
+    const code = button.parentElement.querySelector(".code-data").value;
+
+    navigator.clipboard.writeText(code).then(() => {
+        button.innerText = "✓ コピー済み";
+        setTimeout(() => button.innerText = "コピー", 2000);
+    }).catch(() => {
+        const textarea = document.createElement("textarea");
+        textarea.value = code;
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand("copy");
+        document.body.removeChild(textarea);
+
+        button.innerText = "✓ コピー済み";
+        setTimeout(() => button.innerText = "コピー", 2000);
+    });
+}
+</script>
+
+</body>
+</html>
